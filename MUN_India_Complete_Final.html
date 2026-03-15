@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUN India – Complete Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F5EE;
+    --card: #FFFFFF;
+    --border: #E2DACB;
+    --text: #1E1A14;
+    --muted: #6B6050;
+
+    /* PRIMARY */
+    --blue: #4A7BAA;
+    --blue-light: #BCD7E8;
+    --blue-faint: #E8F2F8;
+
+    /* SUB-TOPIC COLOURS */
+    --infra: #4A7A4A;
+    --infra-light: #C5DEC5;
+    --infra-faint: #EEF6EE;
+
+    --literacy: #6A5A9A;
+    --literacy-light: #D4CCE8;
+    --literacy-faint: #F2F0F8;
+
+    --gender: #A05070;
+    --gender-light: #F0D0D8;
+    --gender-faint: #FBF2F4;
+
+    --offline: #3A8A80;
+    --offline-light: #C0DDD8;
+    --offline-faint: #EEF7F6;
+
+    --afford: #8A7A30;
+    --afford-light: #F0E8C0;
+    --afford-faint: #FAF7EC;
+
+    --devices: #A06030;
+    --devices-light: #F0D8C0;
+    --devices-faint: #FAF3EC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); font-family: 'Inter', sans-serif; font-weight: 300; color: var(--text); }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 100; background: #2A3A5A; display: flex; overflow-x: auto; scrollbar-width: none; box-shadow: 0 2px 16px rgba(0,0,0,0.12); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-tab { padding: 13px 15px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; flex-shrink: 0; }
+  .nav-tab.active, .nav-tab:hover { color: #fff; border-bottom-color: var(--blue-light); }
+
+  /* PANELS */
+  .panel { display: none; padding: 28px 18px; max-width: 760px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* PAGE HEADER */
+  .ph { margin-bottom: 24px; }
+  .ph .tag { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); background: var(--blue-faint); border: 1px solid var(--blue-light); padding: 4px 10px; border-radius: 3px; display: inline-block; margin-bottom: 10px; }
+  .ph h1 { font-family: 'Lora', serif; font-size: 23px; font-weight: 600; color: #1E2A3A; line-height: 1.35; margin-bottom: 5px; }
+  .ph .sub { font-size: 13px; color: var(--muted); }
+
+  /* CARDS */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 26px; margin-bottom: 16px; }
+  .clabel { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); background: var(--blue-faint); border: 1px solid var(--blue-light); padding: 4px 10px; border-radius: 3px; display: inline-block; margin-bottom: 14px; }
+
+  /* SPEECH */
+  .speech p { font-family: 'Lora', serif; font-size: 17px; line-height: 2.1; color: #1A2030; margin-bottom: 14px; }
+  .speech p:last-of-type { margin-bottom: 0; }
+
+  /* HIGHLIGHTS */
+  .hy  { background: #FFF3B0; border-bottom: 2px solid #E8C800; padding: 0 2px; border-radius: 2px; font-weight: 600; }
+  .hb  { background: var(--blue-faint); border-bottom: 2px solid var(--blue-light); padding: 0 2px; border-radius: 2px; font-style: italic; color: var(--blue); }
+  .hg  { background: var(--infra-faint); border-bottom: 2px solid var(--infra-light); padding: 0 2px; border-radius: 2px; font-weight: 600; font-style: italic; color: var(--infra); }
+
+  .hint { font-size: 11px; color: var(--blue); font-style: italic; padding: 8px 0 8px 14px; border-left: 2px solid var(--blue-light); margin-top: 12px; line-height: 1.65; background: var(--blue-faint); border-radius: 0 6px 6px 0; padding-right: 12px; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+
+  /* LEGEND */
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .leg-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* STATS */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat { background: var(--blue-faint); border: 1px solid var(--blue-light); border-radius: 8px; padding: 14px 10px; text-align: center; }
+  .stat .num { font-family: 'Lora', serif; font-size: 21px; font-weight: 600; color: var(--blue); margin-bottom: 4px; }
+  .stat .lbl { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+  /* FLOW */
+  .flow-step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .flow-step:last-child { border-bottom: none; }
+  .sn { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 600; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Lora', serif; }
+  .sb .st { font-size: 13px; font-weight: 600; color: #1E2A3A; margin-bottom: 3px; }
+  .sb .sd { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* CAUCUS POINTS */
+  .cp { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; border-left: 4px solid; }
+  .cp .cpn { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 5px; }
+  .cp .cpt { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+  .cp p { font-family: 'Lora', serif; font-size: 15px; line-height: 1.85; color: #1A2030; }
+
+  .cp.infra  { border-left-color: var(--infra);   background: var(--infra-faint);   }
+  .cp.lit    { border-left-color: var(--literacy); background: var(--literacy-faint); }
+  .cp.gen    { border-left-color: var(--gender);   background: var(--gender-faint);   }
+  .cp.off    { border-left-color: var(--offline);  background: var(--offline-faint);  }
+  .cp.aff    { border-left-color: var(--afford);   background: var(--afford-faint);   }
+  .cp.dev    { border-left-color: var(--devices);  background: var(--devices-faint);  }
+
+  .cp.infra  .cpn, .cp.infra  .cpt { color: var(--infra); }
+  .cp.lit    .cpn, .cp.lit    .cpt { color: var(--literacy); }
+  .cp.gen    .cpn, .cp.gen    .cpt { color: var(--gender); }
+  .cp.off    .cpn, .cp.off    .cpt { color: var(--offline); }
+  .cp.aff    .cpn, .cp.aff    .cpt { color: var(--afford); }
+  .cp.dev    .cpn, .cp.dev    .cpt { color: var(--devices); }
+
+  /* SUB-TOPIC HEADERS */
+  .stopic { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px 0; }
+  .stopic .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .stopic .stlabel { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  /* RESOLUTION CLAUSES */
+  .clause { background: var(--blue-faint); border: 1px solid var(--blue-light); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+  .ctype { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .clause p { font-family: 'Lora', serif; font-size: 14.5px; line-height: 1.85; color: #1A2030; }
+  .ckey { font-style: italic; font-weight: 700; color: var(--blue); }
+
+  /* ALLY GRID */
+  .ally-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .ally { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 15px; }
+  .ally .flag { font-size: 20px; margin-bottom: 5px; }
+  .ally .an { font-size: 13px; font-weight: 600; color: var(--blue); margin-bottom: 3px; }
+  .ally .ag { font-size: 11px; color: var(--infra); font-weight: 600; background: var(--infra-faint); padding: 2px 6px; border-radius: 3px; display: inline-block; margin-bottom: 5px; }
+  .ally .aw { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+  .ally .ap { font-size: 12px; color: #1A2030; line-height: 1.55; font-style: italic; border-left: 2px solid var(--border); padding-left: 8px; }
+  .ally.caution { background: #FFF8F2; border-color: #F0D8B8; }
+  .ally.caution .an { color: var(--devices); }
+  .ally.caution .ag { background: var(--devices-faint); color: var(--devices); }
+
+  /* PHRASES */
+  .phrase { background: var(--blue-faint); border: 1px solid var(--blue-light); border-radius: 7px; padding: 10px 14px; margin-bottom: 10px; }
+  .phl { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  .pht { font-family: 'Lora', serif; font-size: 14.5px; color: #1A2030; font-style: italic; line-height: 1.7; }
+
+  /* DO DONT */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .do-list { background: var(--infra-faint); border: 1px solid var(--infra-light); border-radius: 8px; padding: 16px 16px; }
+  .dont-list { background: #FFF5F5; border: 1px solid #FFBABA; border-radius: 8px; padding: 16px 16px; }
+  .ltitle { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+  .do-list .ltitle { color: var(--infra); }
+  .dont-list .ltitle { color: #C43030; }
+  .do-list li, .dont-list li { font-size: 12.5px; line-height: 1.75; padding-left: 18px; position: relative; margin-bottom: 5px; list-style: none; }
+  .do-list li::before { content: '✓'; position: absolute; left: 0; color: var(--infra); font-weight: 700; }
+  .dont-list li::before { content: '✗'; position: absolute; left: 0; color: #C43030; font-weight: 700; }
+
+  @media (max-width: 560px) {
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .ally-grid { grid-template-columns: 1fr; }
+    .do-dont { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-tab active" onclick="show('gsl',this)">🎤 GSL Speech</div>
+  <div class="nav-tab" onclick="show('caucus',this)">💬 Caucus Points</div>
+  <div class="nav-tab" onclick="show('allies',this)">🤝 10 Allies</div>
+  <div class="nav-tab" onclick="show('resolution',this)">📄 Resolution</div>
+  <div class="nav-tab" onclick="show('knowledge',this)">🌐 Knowledge</div>
+  <div class="nav-tab" onclick="show('india',this)">🇮🇳 India's Work</div>
+  <div class="nav-tab" onclick="show('procedure',this)">📋 Procedure</div>
+  <div class="nav-tab" onclick="show('rules',this)">⚖️ Dos & Don'ts</div>
+  <div class="nav-tab" onclick="show('phrases',this)">🗣️ Phrases</div>
+</div>
+
+<!-- ══ GSL SPEECH ══ -->
+<div class="panel active" id="gsl">
+  <div class="ph">
+    <div class="tag">GSL Speech · UNHRC · Delegate of India 🇮🇳</div>
+    <h1>Your Final Opening Speech</h1>
+    <div class="sub">60–90 seconds · Deliver once · Sets your entire committee presence</div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#FFF3B0;border:1px solid #E8C800"></div>Key argument — land slowly</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--blue-faint);border:1px solid var(--blue-light)"></div>Evidence / fact</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--infra-faint);border:1px solid var(--infra-light)"></div>Call to action</div>
+  </div>
+
+  <div class="card speech">
+    <div class="clabel">Final Speech — Maam's Approved Version</div>
+    <p>Honourable Chair and distinguished delegates,</p>
+    <p><span class="hy">The delegation of India asks this committee one question: when did access to the internet become a luxury?</span></p>
+    <p>Because somewhere between 2000 and today, <span class="hy">digital connectivity stopped being optional.</span> It became the infrastructure of education, of employment, of participation in the modern world. And yet, <span class="hb">2.6 billion people — the majority of them students — remain locked out of it.</span> Not because the technology does not exist. <span class="hy">But because the global political commitment to expand access remains insufficient.</span></p>
+    <p>India knows both sides of this divide. We have connected over <span class="hb">two hundred thousand villages through the BharatNet programme.</span> We have delivered <span class="hb">182 million course enrollments through DIKSHA.</span> We have reduced data costs by <span class="hb">96 percent — from ₹269 per gigabyte to less than ₹10.</span> And still, <span class="hy">only 31 percent of our rural households are connected. Still, only 33 percent of Indian women are online.</span></p>
+    <p><span class="hy">If India — with its scale, its infrastructure investments, its political commitment — still faces this gap, then no developing nation can bridge it alone.</span></p>
+    <p>The delegation of India proposes a single, non-negotiable principle for this committee: <span class="hg">digital education access must be recognised as a binding, measurable human right — not a development aspiration.</span> From that principle, everything else follows. <span class="hg">Binding technology transfer. A dedicated global fund. Multilingual content. Teacher training.</span></p>
+    <p><span class="hy">The internet connected the world. This committee must decide whether that world includes everyone.</span></p>
+    <p>The delegation of India yields the remainder of its time to the Chair.</p>
+    <div class="hint">💡 Pause after the opening question. Separate "Not because the technology does not exist" and "But because the global political commitment remains insufficient" — two beats, not one sentence. The final line should be quiet, not loud. Let it land.</div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Why This Speech Wins</div>
+    <div class="flow-step"><div class="sn">1</div><div class="sb"><div class="st">Opens with a Clash</div><div class="sd">The question forces engagement immediately. Judges and delegates lean in before you have said anything substantive.</div></div></div>
+    <div class="flow-step"><div class="sn">2</div><div class="sb"><div class="st">Political framing not technical</div><div class="sd">"Political commitment remains insufficient" puts developed nations on notice without attacking them directly. Diplomatic pressure.</div></div></div>
+    <div class="flow-step"><div class="sn">3</div><div class="sb"><div class="st">Honest admission builds credibility</div><div class="sd">Acknowledging India's own gaps makes India sound credible, not boastful. Judges notice this.</div></div></div>
+    <div class="flow-step"><div class="sn">4</div><div class="sb"><div class="st">One principle — the bloc builder</div><div class="sd">"Binding, measurable human right — not a development aspiration." Developing nations rally around it. Developed nations resist. Debate happens on India's terms.</div></div></div>
+    <div class="flow-step"><div class="sn">5</div><div class="sb"><div class="st">Closing line is memorable</div><div class="sd">Short, no filler, lands quietly. The room remembers this one sentence after the session ends.</div></div></div>
+  </div>
+</div>
+
+<!-- ══ CAUCUS POINTS ══ -->
+<div class="panel" id="caucus">
+  <div class="ph">
+    <div class="tag">Moderated Caucus · 4 Points Per Sub-topic</div>
+    <h1>All Caucus Points</h1>
+    <div class="sub">7 sub-topics · 4 points each · Use when recognised by Chair</div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--infra-light)"></div>Infrastructure</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--literacy-light)"></div>Literacy</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--gender-light)"></div>Gender</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--offline-light)"></div>Offline Education</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--afford-light)"></div>Affordable Access</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--devices-light)"></div>Devices</div>
+  </div>
+
+  <!-- INFRASTRUCTURE -->
+  <div class="stopic"><div class="dot" style="background:var(--infra)"></div><div class="stlabel" style="color:var(--infra)">1 · Digital Infrastructure & Equal Internet Access in Rural & Underserved Communities</div></div>
+
+  <div class="cp infra">
+    <div class="cpn">Point A</div>
+    <div class="cpt">BharatNet as a Replicable Global Model</div>
+    <p>The delegation of India draws the committee's attention to <span class="hb">BharatNet — connecting over 2.18 lakh Gram Panchayats</span> with 42 lakh route kilometres of optical fibre. India's experience proves rural infrastructure at scale is possible. However, it demands <span class="hy">sustained government commitment and international financial support.</span> The delegation urges a dedicated global fund for digital infrastructure modelled on India's experience.</p>
+  </div>
+
+  <div class="cp infra">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Satellite Internet for Geographically Isolated Communities</div>
+    <p>The delegation of India highlights that <span class="hy">traditional fibre cannot reach every community.</span> India has addressed this through licensed <span class="hb">LEO satellite broadband providing speeds up to 220 Mbps</span> in remote, mountainous, and tribal regions. This committee should recommend satellite internet as a <span class="hg">parallel strategy alongside terrestrial infrastructure</span> — not a replacement, but a complement for the hardest-to-reach populations.</p>
+  </div>
+
+  <div class="cp infra">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Affordability as Infrastructure — Not a Market Commodity</div>
+    <p>The delegation of India asserts that <span class="hy">connectivity without affordability is meaningless.</span> India reduced data costs by <span class="hb">96 percent — to ₹8–10 per gigabyte</span> through deliberate regulatory intervention. The delegation recommends this committee urge member states to <span class="hg">regulate data pricing as a public utility</span> rather than leaving it to unregulated market forces.</p>
+  </div>
+
+  <div class="cp infra">
+    <div class="cpn">Point D</div>
+    <div class="cpt">The Electricity Problem — The Missing Prerequisite</div>
+    <p>The delegation of India raises a dimension absent from most debates: <span class="hy">no digital infrastructure functions without reliable electricity.</span> Schools in rural Sub-Saharan Africa and South Asia receive devices and connectivity, yet unreliable power renders them useless. The delegation calls on this committee to <span class="hg">link digital infrastructure funding to energy access</span> as an inseparable prerequisite — one cannot succeed without the other.</p>
+  </div>
+
+  <!-- LITERACY -->
+  <div class="stopic"><div class="dot" style="background:var(--literacy)"></div><div class="stlabel" style="color:var(--literacy)">2 · Digital Literacy, Teacher Training & Multilingual Content</div></div>
+
+  <div class="cp lit">
+    <div class="cpn">Point A</div>
+    <div class="cpt">Connectivity Without Literacy is Not Access</div>
+    <p>The delegation of India asserts that <span class="hy">access without the ability to use it is not access at all.</span> Through <span class="hb">DIKSHA — hosting 20,000 courses and recording 182 million enrollments</span> — India invested equally in teacher training and student access. Any resolution from this committee must treat <span class="hg">digital literacy and infrastructure as inseparable pillars</span> — funding one without the other is wasted investment.</p>
+  </div>
+
+  <div class="cp lit">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Teacher Digital Literacy as a Funding Condition</div>
+    <p>The delegation of India stresses that <span class="hy">digital infrastructure arrives in classrooms where teachers do not know how to use it.</span> Governments fund devices and connectivity but neglect educator training. The delegation recommends the committee mandate that <span class="hg">teacher digital literacy be a condition of international funding disbursement</span> — not an optional afterthought attached to the resolution.</p>
+  </div>
+
+  <div class="cp lit">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Multilingual Content — The English Barrier</div>
+    <p>The delegation of India draws attention to a structural bias: <span class="hy">the majority of high-quality educational content exists only in English.</span> A student with full connectivity technically has access to Coursera but practically cannot use it. India's <span class="hb">Bhashini AI tool now supports 22 Indian languages.</span> The delegation recommends this model be adopted as a <span class="hg">global multilingual content standard for all publicly funded platforms.</span></p>
+  </div>
+
+  <div class="cp lit">
+    <div class="cpn">Point D</div>
+    <div class="cpt">Cybersecurity Literacy for Newly Connected Populations</div>
+    <p>The delegation of India raises an urgent concern: <span class="hy">newly connected rural populations are primary targets of phishing, financial fraud, and misinformation.</span> Getting someone online without teaching digital safety creates vulnerability, not opportunity. India's own data reflects rising rural scam cases correlating with new connectivity. <span class="hg">Cybersecurity literacy must be embedded in every digital education programme globally.</span></p>
+  </div>
+
+  <!-- GENDER -->
+  <div class="stopic"><div class="dot" style="background:var(--gender)"></div><div class="stlabel" style="color:var(--gender)">3 · Gender & Device Ownership as a Digital Barrier</div></div>
+
+  <div class="cp gen">
+    <div class="cpn">Point A</div>
+    <div class="cpt">The Gender Gap is a Human Rights Violation</div>
+    <p>The delegation of India acknowledges that <span class="hy">only 33 percent of Indian women have internet access compared to 51 percent of men.</span> In rural areas this falls to <span class="hb">24.6 percent of women.</span> This is not merely a connectivity gap — it is an <span class="hg">intersectional human rights issue</span> simultaneously affecting women's education, economic opportunity, and autonomy. The committee must treat gender-specific digital exclusion as a distinct and urgent sub-crisis.</p>
+  </div>
+
+  <div class="cp gen">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Device Ownership as a Gender Equity Issue</div>
+    <p>The delegation of India highlights that even where internet exists, <span class="hy">only 35 percent of Indian women own a smartphone compared to 51 percent of men.</span> Women in shared-device households must negotiate access under observation. <span class="hg">Device ownership, not just connectivity, must be addressed as a gender equity measure</span> — including incentivised low-cost device programmes specifically for women and girls.</p>
+  </div>
+
+  <div class="cp gen">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Online Safety as a Barrier to Women's Access</div>
+    <p>The delegation of India notes that <span class="hy">social norms and online harassment prevent women from accessing the internet even when devices and connectivity are available.</span> Families restrict women's online access due to legitimate safety concerns. The delegation urges this committee to recommend <span class="hg">gender-safe digital spaces and online harassment legal frameworks</span> as prerequisites for meaningful women's digital inclusion.</p>
+  </div>
+
+  <div class="cp gen">
+    <div class="cpn">Point D</div>
+    <div class="cpt">Measuring Gender Digital Inclusion in Human Rights Reviews</div>
+    <p>The delegation of India calls for <span class="hy">gender-disaggregated digital access data to be included in Universal Periodic Review assessments.</span> Currently, human rights reports do not systematically track women's internet access or device ownership. <span class="hg">What is not measured is not improved.</span> Formal measurement creates accountability and drives targeted policy at the national level.</p>
+  </div>
+
+  <!-- OFFLINE -->
+  <div class="stopic"><div class="dot" style="background:var(--offline)"></div><div class="stlabel" style="color:var(--offline)">4 · Digital Education Access in Low-Connectivity & Offline Environments</div></div>
+
+  <div class="cp off">
+    <div class="cpn">Point A</div>
+    <div class="cpt">Offline-First Design — Learning Without Constant Internet</div>
+    <p>The delegation of India proposes that this committee address a design principle that could transform digital education globally: <span class="hy">educational content that downloads once and functions without internet, syncing when connectivity is available.</span> India's DIKSHA already partially implements this model. The delegation recommends <span class="hg">offline-first architecture as a mandatory standard for all publicly funded digital education platforms</span> — removing the dependency on constant connectivity entirely.</p>
+  </div>
+
+  <div class="cp off">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Low-Connectivity Regions Cannot Wait for Infrastructure</div>
+    <p>The delegation of India stresses that <span class="hy">universal fibre connectivity will take decades — children in low-connectivity regions cannot wait.</span> Offline-first education design shifts the solution from infrastructure — which costs billions — to design — which costs almost nothing. A village with two hours of signal per day can download a full week of educational content. <span class="hg">Policy must account for the reality of intermittent, not absent, connectivity.</span></p>
+  </div>
+
+  <div class="cp off">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Community Learning Hubs as an Interim Model</div>
+    <p>The delegation of India advocates for <span class="hy">community digital learning centres</span> as an immediate, scalable solution for offline regions. India's <span class="hb">6.5 lakh Common Service Centres</span> serve as assisted digital access points in villages where individual device ownership is not yet possible. The delegation recommends this committee endorse <span class="hg">community hub models as a formal interim measure</span> in countries with sub-30 percent rural connectivity.</p>
+  </div>
+
+  <div class="cp off">
+    <div class="cpn">Point D</div>
+    <div class="cpt">Mesh Networks — Community-Owned Connectivity</div>
+    <p>The delegation of India draws the committee's attention to <span class="hy">mesh network technology</span> — where each connected device extends the signal to the next, creating community-wide coverage without centralised infrastructure. Already piloted successfully in parts of Africa, this model is <span class="hb">low cost, community-maintained, and adaptable to difficult terrain.</span> The delegation recommends this committee include <span class="hg">mesh network deployment in its resolution as a grassroots connectivity solution.</span></p>
+  </div>
+
+  <!-- AFFORDABLE ACCESS -->
+  <div class="stopic"><div class="dot" style="background:var(--afford)"></div><div class="stlabel" style="color:var(--afford)">5 · Affordable Internet Access as a Human Right</div></div>
+
+  <div class="cp aff">
+    <div class="cpn">Point A</div>
+    <div class="cpt">Voluntary Commitments Have Failed — Binding is Non-Negotiable</div>
+    <p>The delegation of India firmly submits that <span class="hy">voluntary contributions to digital access funding have demonstrably failed.</span> The gap between commitments and disbursements in international development funding is well-documented across decades. The delegation calls for <span class="hg">binding, GDP-proportionate contributions to a dedicated Global Digital Education Fund</span> with enforcement mechanisms and transparent annual reporting.</p>
+  </div>
+
+  <div class="cp aff">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Framing Affordable Access as Article 26</div>
+    <p>The delegation of India reaffirms that <span class="hy">Article 26 of the Universal Declaration of Human Rights guarantees education as a fundamental right.</span> Digital tools are now the primary infrastructure of education. Therefore, <span class="hy">unaffordable internet is a violation of the right to education</span> — not merely a development challenge. This committee must formally recognise this link in the resolution's preambulatory clauses to establish the legal basis for binding action.</p>
+  </div>
+
+  <div class="cp aff">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Technology Transfer — Open Source Over Proprietary</div>
+    <p>The delegation of India asserts that <span class="hy">proprietary systems and high licensing costs prevent developing nations from adopting digital education tools.</span> A school in Ethiopia or Bangladesh cannot afford enterprise software licensing. The delegation recommends this committee urge <span class="hg">open-source technology transfer agreements</span> and reduced intellectual property barriers as a condition of global digital equity.</p>
+  </div>
+
+  <div class="cp aff">
+    <div class="cpn">Point D</div>
+    <div class="cpt">Digital Access as a Measurable Human Rights Indicator</div>
+    <p>The delegation of India calls on this committee to take one decisive step: <span class="hy">add digital education access as a formal, measurable indicator in the UN Human Rights monitoring framework.</span> Currently, human rights reports track literacy and enrollment — not digital access. <span class="hg">What is not measured is not improved.</span> India urges inclusion of digital access metrics in Universal Periodic Review assessments for all member states.</p>
+  </div>
+
+  <!-- GENDER INTERSECTIONAL -->
+  <div class="stopic"><div class="dot" style="background:var(--gender)"></div><div class="stlabel" style="color:var(--gender)">6 · Gender Digital Divide & Intersectional Inequalities</div></div>
+
+  <div class="cp gen">
+    <div class="cpn">Point A</div>
+    <div class="cpt">Intersectionality — Poverty + Gender + Geography</div>
+    <p>The delegation of India urges this committee to recognise that <span class="hy">the gender digital divide does not exist in isolation.</span> A rural woman from a low-income household faces three compounding barriers — poverty, gender discrimination, and geographic isolation — simultaneously. Addressing any one without the others produces no meaningful change. <span class="hg">Intersectional policy design is not optional — it is the only approach that works.</span></p>
+  </div>
+
+  <div class="cp gen">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Girls' Digital Education as Economic Investment</div>
+    <p>The delegation of India highlights that <span class="hy">every year of digital education for a girl in a developing nation increases her lifetime earning potential by 10 to 20 percent.</span> Digital exclusion of women is not merely a rights failure — it is an <span class="hg">economic failure that perpetuates inter-generational poverty.</span> Investment in girls' digital access produces measurable, documented returns at the national level.</p>
+  </div>
+
+  <div class="cp gen">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Female Digital Literacy Trainers — Community Ownership</div>
+    <p>The delegation of India recommends a model of <span class="hy">training women as community digital literacy educators.</span> When digital skills are taught by women to women, social barriers to attendance and participation fall significantly. India's <span class="hb">PMGDISHA programme</span> has demonstrated this effect at scale. <span class="hg">Gender-matched digital training must be a funded component of any global digital literacy framework.</span></p>
+  </div>
+
+  <div class="cp gen">
+    <div class="cpn">Point D</div>
+    <div class="cpt">Legal Frameworks Against Online Gender-Based Violence</div>
+    <p>The delegation of India notes that <span class="hy">the internet is not a safe space for women in many parts of the world.</span> Online harassment, non-consensual content sharing, and digital stalking disproportionately affect women and girls and represent a documented reason why women self-restrict their internet use. <span class="hg">This committee must recommend national legal frameworks against online gender-based violence</span> as an integral component of women's digital inclusion.</p>
+  </div>
+
+  <!-- AFFORDABLE DEVICES -->
+  <div class="stopic"><div class="dot" style="background:var(--devices)"></div><div class="stlabel" style="color:var(--devices)">7 · Affordable Digital Devices for Students</div></div>
+
+  <div class="cp dev">
+    <div class="cpn">Point A</div>
+    <div class="cpt">The Device Divide is Separate from the Connectivity Divide</div>
+    <p>The delegation of India asserts that <span class="hy">connectivity without a device is meaningless.</span> Resolutions focusing exclusively on internet infrastructure miss half the problem. In India, <span class="hb">only 35 percent of women own a smartphone</span> — and many rural students share one family device between five members. <span class="hg">The device divide must be addressed as a distinct, funded priority</span> in any resolution from this committee.</p>
+  </div>
+
+  <div class="cp dev">
+    <div class="cpn">Point B</div>
+    <div class="cpt">Incentivising Low-Cost Device Manufacturing</div>
+    <p>The delegation of India recommends that this committee urge <span class="hy">member states to provide production incentives for low-cost educational devices.</span> India's experience with domestically manufactured tablets under state government programmes has shown that <span class="hb">purpose-built educational devices can be produced for under $30.</span> <span class="hg">International procurement frameworks and bulk purchasing agreements</span> could make this viable at the global scale.</p>
+  </div>
+
+  <div class="cp dev">
+    <div class="cpn">Point C</div>
+    <div class="cpt">Second-Hand Device Programmes — Immediate Impact</div>
+    <p>The delegation of India draws attention to an <span class="hy">immediately implementable solution: structured refurbished device programmes.</span> Developed nations generate millions of discarded functional devices annually. A UN-facilitated framework for <span class="hb">certified device collection, refurbishment, and redistribution</span> to developing nations could place devices in students' hands within months — not years. <span class="hg">This requires coordination, not new technology or new funding.</span></p>
+  </div>
+
+  <div class="cp dev">
+    <div class="cpn">Point D</div>
+    <div class="cpt">Shared Device Models — Community Over Individual Ownership</div>
+    <p>The delegation of India acknowledges that <span class="hy">individual device ownership for every student is not achievable in the short term.</span> However, shared device models — community tablets, school device libraries, and assisted access centres — can bridge the gap immediately. India's <span class="hb">Common Service Centres</span> serve as this model at village level. The delegation recommends <span class="hg">shared device access as a formally endorsed interim standard</span> in the committee's resolution.</p>
+  </div>
+
+</div>
+
+<!-- ══ ALLIES ══ -->
+<div class="panel" id="allies">
+  <div class="ph">
+    <div class="tag">Alliance Strategy · 10 Countries</div>
+    <h1>Your Alliance Map</h1>
+    <div class="sub">Common ground, how to persuade, what to say — for each country</div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Tier 1 — Natural Allies · Approach First</div>
+    <div class="ally-grid">
+
+      <div class="ally">
+        <div class="flag">🇧🇷</div>
+        <div class="an">Brazil</div>
+        <div class="ag">Already contacted you</div>
+        <div class="aw">Large rural population, same infrastructure gaps, active in UNHRC on social rights. Already looking for blocs.</div>
+        <div class="ap">"India and Brazil both know what it means to have connectivity reach a city and stop at its border. Let us co-sponsor on rural infrastructure and affordable access together."</div>
+      </div>
+
+      <div class="ally">
+        <div class="flag">🇧🇩</div>
+        <div class="an">Bangladesh</div>
+        <div class="ag">In your group chat</div>
+        <div class="aw">Developing nation, rural connectivity challenges, strong on education access. Very aligned with India's position on all seven sub-topics.</div>
+        <div class="ap">"The delegation of Bangladesh shares India's experience of rapid digital growth alongside persistent rural gaps. We believe a joint resolution anchored in the Global South's reality is the most credible path forward."</div>
+      </div>
+
+      <div class="ally">
+        <div class="flag">🇿🇦</div>
+        <div class="an">South Africa</div>
+        <div class="ag">Strong UNHRC voice</div>
+        <div class="aw">Speaks for the African continent, champions technology transfer, active on gender digital divide. Will strengthen your resolution's credibility.</div>
+        <div class="ap">"South Africa and India both understand that the digital divide is not a technical problem — it is a rights problem. Let us frame this resolution together around Article 26."</div>
+      </div>
+
+      <div class="ally">
+        <div class="flag">🇮🇩</div>
+        <div class="an">Indonesia</div>
+        <div class="ag">In your group chat</div>
+        <div class="aw">Archipelago geography creates unique last-mile connectivity challenges mirroring India's rural problem. Natural alignment on infrastructure and offline education.</div>
+        <div class="ap">"Indonesia's island geography and India's rural terrain are different problems with the same solution — offline-first design and satellite connectivity. Let us build that argument together."</div>
+      </div>
+
+      <div class="ally">
+        <div class="flag">🇰🇪</div>
+        <div class="an">Kenya</div>
+        <div class="ag">In your group chat</div>
+        <div class="aw">East Africa's digital leader but still faces rural gaps. Voice-based education and community models already piloted in Kenya. Will be receptive to offline-first and device sub-topics.</div>
+        <div class="ap">"Kenya has pioneered voice-based digital education in agriculture. India has done the same in school learning. Together we can make the strongest case for offline and low-connectivity education design."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Tier 2 — Negotiate Carefully · Common Ground Exists</div>
+    <div class="ally-grid">
+
+      <div class="ally caution">
+        <div class="flag">🇲🇽</div>
+        <div class="an">Mexico</div>
+        <div class="ag">In your group chat</div>
+        <div class="aw">Bridges developed and developing world. Will support affordable access and gender sub-topics. May resist fully binding language.</div>
+        <div class="ap">"Mexico understands both sides of this divide. India invites Mexico to co-sponsor on affordable access and gender digital inclusion — two areas where our positions are clearly aligned."</div>
+      </div>
+
+      <div class="ally caution">
+        <div class="flag">🇹🇷</div>
+        <div class="an">Turkey</div>
+        <div class="ag">In your group chat</div>
+        <div class="aw">Proposed digital sovereignty and multilingual content — directly aligned with India on those specific sub-topics. Bridge between Europe and the Global South.</div>
+        <div class="ap">"Turkey and India both proposed multilingual content and digital sovereignty as sub-topics. That is not coincidence — that is common ground. Let us build the resolution around those two pillars together."</div>
+      </div>
+
+      <div class="ally caution">
+        <div class="flag">🇪🇸</div>
+        <div class="an">Spain</div>
+        <div class="ag">In your group chat</div>
+        <div class="aw">Developed nation. Will support digital education broadly but may resist binding fund language. Align on teacher training and multilingual content — Spain has direct experience with multilingual education policy.</div>
+        <div class="ap">"Spain's multilingual education experience — Castilian, Catalan, Basque — gives it unique insight into language as a barrier. India's Bhashini programme addresses the same issue at scale. There is a natural conversation here."</div>
+      </div>
+
+      <div class="ally caution">
+        <div class="flag">🇸🇪</div>
+        <div class="an">Sweden</div>
+        <div class="ag">Strong on gender rights</div>
+        <div class="aw">Will be the strongest ally specifically on gender digital divide and online safety. May resist binding fund language but will support gender-specific operative clauses enthusiastically.</div>
+        <div class="ap">"Sweden's leadership on gender rights makes it the natural partner for India on the gender digital divide sub-topic. We invite Sweden to co-author the gender-specific operative clauses of our resolution."</div>
+      </div>
+
+      <div class="ally caution">
+        <div class="flag">🇩🇪</div>
+        <div class="an">Germany</div>
+        <div class="ag">Wants accountability conditions</div>
+        <div class="aw">Will support digital education funding but wants transparency and accountability mechanisms attached. Don't fight this — incorporate it. A fund with accountability is stronger than a fund without.</div>
+        <div class="ap">"India welcomes Germany's emphasis on accountability. We propose that the Global Digital Education Fund include annual transparent reporting and independent auditing — which strengthens rather than weakens the proposal."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card" style="background:#FFF5F5; border-color:#FFBABA;">
+    <div class="clabel" style="color:#C43030; background:#FFE8E8; border-color:#FFBABA;">Watch Out For</div>
+    <div class="ally-grid">
+      <div class="ally caution"><div class="flag">🇺🇸</div><div class="an">USA</div><div class="aw">Prefers voluntary contributions and private sector solutions. Will resist binding fund language. Be prepared with a counter.</div><div class="ap">"The delegation of India notes that voluntary mechanisms have produced insufficient results over decades. Binding commitments are not punitive — they are necessary."</div></div>
+      <div class="ally caution"><div class="flag">🇬🇧</div><div class="an">UK</div><div class="aw">Supportive in tone but resistant to mandatory obligations. Similar to USA but more diplomatically flexible.</div><div class="ap">"The delegation of India appreciates UK's commitment to digital education and invites the delegation to consider that binding language is the only path to measurable, enforceable progress."</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESOLUTION ══ -->
+<div class="panel" id="resolution">
+  <div class="ph">
+    <div class="tag">Draft Resolution · Write During Unmoderated Caucus</div>
+    <h1>Resolution Framework</h1>
+    <div class="sub">Preambulatory = context & justification · Operative = what the committee recommends</div>
+  </div>
+
+  <div class="card" style="background:var(--blue-faint); border-color:var(--blue-light);">
+    <div class="clabel">Header</div>
+    <p style="font-family:'Lora',serif;font-size:15px;line-height:1.9;"><strong>Committee:</strong> United Nations Human Rights Council<br><strong>Agenda:</strong> Ensuring Equitable Access to Digital Education and Bridging the Global Digital Divide<br><strong>Sponsors:</strong> India + co-sponsors (aim for Brazil, Bangladesh, South Africa minimum)<br><strong>Signatories:</strong> Minimum 2–3 additional countries</p>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Preambulatory Clauses — Not Numbered · First Word Italicised</div>
+    <div class="hint" style="margin-bottom:14px;">These explain WHY the committee is acting. Historical context, legal basis, data.</div>
+    <div class="clause"><div class="ctype">Preambulatory 1</div><p><span class="ckey">Recalling</span> Article 26 of the Universal Declaration of Human Rights, which affirms education as a fundamental human right for all people regardless of geography or economic status,</p></div>
+    <div class="clause"><div class="ctype">Preambulatory 2</div><p><span class="ckey">Deeply concerned</span> that approximately 2.6 billion people worldwide remain without reliable internet access, disproportionately affecting students and youth in developing nations,</p></div>
+    <div class="clause"><div class="ctype">Preambulatory 3</div><p><span class="ckey">Recognising</span> that the COVID-19 pandemic exposed critical vulnerabilities in global education systems, with 1.6 billion students affected by school closures and learning loss falling hardest on those without digital access,</p></div>
+    <div class="clause"><div class="ctype">Preambulatory 4</div><p><span class="ckey">Noting</span> the persistent gender digital divide, wherein women — particularly in rural areas — face significantly lower rates of internet access and device ownership than men,</p></div>
+    <div class="clause"><div class="ctype">Preambulatory 5</div><p><span class="ckey">Acknowledging</span> the efforts of member states such as India through BharatNet, PM eVidya, and DIKSHA as evidence that large-scale equitable digital education is achievable with sustained political commitment,</p></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Operative Clauses — Numbered · First Word Italicised</div>
+    <div class="hint" style="margin-bottom:14px;">These are your actual recommendations. What should the world DO?</div>
+    <div class="clause"><div class="ctype">Operative 1</div><p>1. <span class="ckey">Urges</span> all member states to establish binding commitments toward universal digital infrastructure by 2030, addressing rural and geographically isolated communities through both terrestrial and satellite broadband as parallel strategies;</p></div>
+    <div class="clause"><div class="ctype">Operative 2</div><p>2. <span class="ckey">Calls upon</span> developed nations and international financial institutions to establish a dedicated Global Digital Education Fund with mandatory gross domestic product-proportionate annual contributions and independent auditing mechanisms;</p></div>
+    <div class="clause"><div class="ctype">Operative 3</div><p>3. <span class="ckey">Recommends</span> open-source technology transfer agreements between technologically advanced member states and developing nations, reducing intellectual property barriers to affordable digital education platforms;</p></div>
+    <div class="clause"><div class="ctype">Operative 4</div><p>4. <span class="ckey">Encourages</span> all member states to mandate teacher digital literacy training as a condition for receiving international digital education funding, treating educator capacity as inseparable from infrastructure investment;</p></div>
+    <div class="clause"><div class="ctype">Operative 5</div><p>5. <span class="ckey">Further recommends</span> the adoption of offline-first design standards for all publicly funded digital education platforms, ensuring functionality in low-connectivity environments without dependency on constant internet access;</p></div>
+    <div class="clause"><div class="ctype">Operative 6</div><p>6. <span class="ckey">Calls for</span> the inclusion of digital education access and gender-disaggregated digital access data as formal, measurable indicators in the United Nations Human Rights monitoring framework and Universal Periodic Review assessments.</p></div>
+  </div>
+</div>
+
+<!-- ══ KNOWLEDGE ══ -->
+<div class="panel" id="knowledge">
+  <div class="ph">
+    <div class="tag">Topic Knowledge</div>
+    <h1>Everything You Need to Know</h1>
+    <div class="sub">The digital divide — layers, subtle problems, out-of-the-box solutions</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">2.6B</div><div class="lbl">People still offline globally</div></div>
+    <div class="stat"><div class="num">1.6B</div><div class="lbl">Students hit by COVID closures</div></div>
+    <div class="stat"><div class="num">&lt;40%</div><div class="lbl">Internet penetration Sub-Saharan Africa</div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Why UNHRC — The Human Rights Frame</div>
+    <p style="font-family:'Lora',serif;font-size:15.5px;line-height:1.9;color:#1A2030;"><span class="hy">Article 26 of the Universal Declaration of Human Rights</span> states education is a fundamental right. Digital tools are now the primary infrastructure of education. Therefore: <span class="hg">digital exclusion = violation of the right to education.</span> Always use this frame — it is why the topic is in UNHRC and not just a development committee.</p>
+  </div>
+
+  <div class="card">
+    <div class="clabel">The Four Layers of the Problem</div>
+    <div class="flow-step"><div class="sn" style="background:var(--infra)">1</div><div class="sb"><div class="st">Connectivity</div><div class="sd">No internet infrastructure. Sub-Saharan Africa under 40%. Nepal, Laos, Chad near the bottom.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--devices)">2</div><div class="sb"><div class="st">Devices</div><div class="sd">No smartphones. Shared family devices. In India only 35% of women own a smartphone vs 51% of men.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--afford)">3</div><div class="sb"><div class="st">Affordability</div><div class="sd">Even where internet exists, families cannot pay. India solved this — most countries have not.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">4</div><div class="sb"><div class="st">Literacy</div><div class="sd">Even with access and devices, teachers and students lack skills. Infrastructure arrives, nobody uses it.</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Subtle Problems Nobody Else Will Raise</div>
+    <div class="flow-step"><div class="sn">⚡</div><div class="sb"><div class="st">The Electricity Problem</div><div class="sd">Completely absent from most debates. A school with computers but no reliable power is useless. The bottleneck in much of rural Africa and South Asia is electricity — not internet.</div></div></div>
+    <div class="flow-step"><div class="sn">🔒</div><div class="sb"><div class="st">Cybersecurity as Literacy Crisis</div><div class="sd">Newly connected rural populations are prime fraud targets. Getting someone online without digital safety training creates vulnerability, not opportunity.</div></div></div>
+    <div class="flow-step"><div class="sn">📱</div><div class="sb"><div class="st">Shared Device Problem</div><div class="sd">A girl whose father owns the only household phone technically has "access" but practically has none — especially for private study.</div></div></div>
+    <div class="flow-step"><div class="sn">🌐</div><div class="sb"><div class="st">English Content Bias</div><div class="sd">The internet is structurally biased toward English. Full connectivity without local language content is still partial exclusion.</div></div></div>
+    <div class="flow-step"><div class="sn">🧠</div><div class="sb"><div class="st">Mental Health Impact</div><div class="sd">Digital exclusion linked to 25% higher depression rates in youth. Social life, education, and economic participation are increasingly digital — exclusion is a wellbeing crisis too.</div></div></div>
+  </div>
+</div>
+
+<!-- ══ INDIA'S WORK ══ -->
+<div class="panel" id="india">
+  <div class="ph">
+    <div class="tag">India's Initiatives · Cite These</div>
+    <h1>India's Digital Evidence Base</h1>
+    <div class="sub">Use these in speeches and negotiations — exact numbers matter</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">3rd</div><div class="lbl">Global AI Vibrancy (Stanford 2025)</div></div>
+    <div class="stat"><div class="num">1B+</div><div class="lbl">Broadband subscriptions (Nov 2025)</div></div>
+    <div class="stat"><div class="num">96%</div><div class="lbl">Drop in data costs since 2014</div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Infrastructure</div>
+    <div class="flow-step"><div class="sn" style="background:var(--infra)">📡</div><div class="sb"><div class="st">BharatNet</div><div class="sd">2.18 lakh GPs connected. 42 lakh km optical fibre. Phase III — ₹1.39 lakh crore budget, targeting 1 Gbps to all GPs.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--infra)">📶</div><div class="sb"><div class="st">PM-WANI</div><div class="sd">4 lakh+ public Wi-Fi hotspots through local shop owners. Eliminates shadow zones.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--infra)">🛰️</div><div class="sb"><div class="st">LEO Satellite Internet</div><div class="sd">Licensed Starlink, OneWeb, Jio-SES. Up to 220 Mbps. Covers terrain where fibre is impossible.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--infra)">🏪</div><div class="sb"><div class="st">Common Service Centres</div><div class="sd">6.5 lakh Village Level Entrepreneurs providing assisted digital services at village level.</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Education & Literacy</div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">📚</div><div class="sb"><div class="st">DIKSHA</div><div class="sd">182 million enrollments. 20,000 courses. 36 languages. School education and teacher training.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">🎓</div><div class="sb"><div class="st">SWAYAM</div><div class="sd">6.1 crore enrollments. 18,500+ courses from premier institutions. Free for all.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">📺</div><div class="sb"><div class="st">PM eVidya</div><div class="sd">TV, radio, and online simultaneously. Designed for students without internet. Launched during COVID.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">👥</div><div class="sb"><div class="st">PMGDISHA</div><div class="sd">6.39 crore rural individuals trained. World's largest rural digital literacy programme.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">🔧</div><div class="sb"><div class="st">Atal Tinkering Labs</div><div class="sd">10,000 labs. 1.1 crore students. 84% of INSPIRE-MANAK ideas from rural schools.</div></div></div>
+    <div class="flow-step"><div class="sn" style="background:var(--literacy)">🌐</div><div class="sb"><div class="st">Bhashini</div><div class="sd">AI translation tool. 22+ Indian languages. Addresses the English content barrier.</div></div></div>
+  </div>
+</div>
+
+<!-- ══ PROCEDURE ══ -->
+<div class="panel" id="procedure">
+  <div class="ph">
+    <div class="tag">Session Flow</div>
+    <h1>Full Procedure — Start to Finish</h1>
+    <div class="sub">What happens at each stage and what you do</div>
+  </div>
+
+  <div class="card">
+    <div class="flow-step"><div class="sn">1</div><div class="sb"><div class="st">Roll Call</div><div class="sd">Say "Present" or "Present and Voting." The latter means you cannot abstain during final voting.</div></div></div>
+    <div class="flow-step"><div class="sn">2</div><div class="sb"><div class="st">GSL Speeches</div><div class="sd">Add your name, wait your turn, deliver your speech. Can be interrupted at any point by a motion for moderated caucus.</div></div></div>
+    <div class="flow-step"><div class="sn">3</div><div class="sb"><div class="st">Moderated Caucus</div><div class="sd">Any delegate proposes a sub-topic and duration. Committee votes. Short speeches happen one by one on that sub-topic. Multiple can happen throughout the session.</div></div></div>
+    <div class="flow-step"><div class="sn">4</div><div class="sb"><div class="st">Unmoderated Caucus</div><div class="sd">Everyone gets up and moves freely. Find allies, negotiate, write your working paper. THIS is where Best Delegate is won.</div></div></div>
+    <div class="flow-step"><div class="sn">5</div><div class="sb"><div class="st">Submit Working Paper</div><div class="sd">Hand to Chair. They check format — sponsors, signatories, preambulatory and operative clauses. If approved, becomes Draft Resolution.</div></div></div>
+    <div class="flow-step"><div class="sn">6</div><div class="sb"><div class="st">Voting Bloc</div><div class="sd">No one may enter or leave. Vote Yes, No, or Abstain. Simple majority passes. Session ends when all voting is complete.</div></div></div>
+  </div>
+
+  <div class="card" style="background:var(--blue-faint); border-color:var(--blue-light);">
+    <div class="clabel">Proposing Moderated Caucus — Exact Words</div>
+    <p style="font-family:'Lora',serif;font-size:15px;line-height:1.9;color:#1A2030;">"The delegation of India moves for a moderated caucus for <span class="hy">10 minutes</span> with a speaking time of <span class="hy">45 seconds</span> to discuss <span class="hg">[sub-topic].</span>"</p>
+    <div class="hint">💡 10 minutes = total time for the whole discussion. 45 seconds = each country's individual speaking time per turn.</div>
+  </div>
+</div>
+
+<!-- ══ DOS AND DONTS ══ -->
+<div class="panel" id="rules">
+  <div class="ph">
+    <div class="tag">Rules & Decorum</div>
+    <h1>Dos & Don'ts</h1>
+    <div class="sub">What judges watch · What gets you noticed · What gets you ruled out of order</div>
+  </div>
+
+  <div class="card">
+    <div class="do-dont">
+      <div class="do-list">
+        <div class="ltitle">Always Do</div>
+        <li>Say "The delegation of India" — never "I"</li>
+        <li>Address Chair as "Honourable Chair" only</li>
+        <li>Call others "the delegate of Brazil" — never "you"</li>
+        <li>Raise placard early to be recognised</li>
+        <li>Take notes during others' speeches</li>
+        <li>Sit at the front — visibility to judges</li>
+        <li>Aim to be a sponsor not just a signatory</li>
+        <li>Speak from bullet points — not memorised script</li>
+        <li>Stay in the room during voting</li>
+        <li>Ask one procedural question early — judges notice</li>
+      </div>
+      <div class="dont-list">
+        <div class="ltitle">Never Do</div>
+        <li>Say "I" or "my" in any speech or clause</li>
+        <li>Call Chair "teacher," "ma'am," or "sir"</li>
+        <li>Use slang or casual language</li>
+        <li>Interrupt a speaker mid-speech</li>
+        <li>Use acronym without spelling it first</li>
+        <li>Leave during voting</li>
+        <li>Make personal attacks on delegates</li>
+        <li>Repeat a motion already ruled out of order</li>
+        <li>Use "comprehensive" or "multifaceted" — filler</li>
+        <li>Copy text from outside sources into resolution</li>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHRASES ══ -->
+<div class="panel" id="phrases">
+  <div class="ph">
+    <div class="tag">Diplomatic Language</div>
+    <h1>Every Phrase You Need</h1>
+    <div class="sub">Use these exactly as written — they signal you know what you are doing</div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Opening Any Speech</div>
+    <div class="phrase"><div class="pht">"Honourable Chair and distinguished delegates,"</div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Proposing Caucuses</div>
+    <div class="phrase"><div class="phl">Moderated Caucus</div><div class="pht">"The delegation of India moves for a moderated caucus for 10 minutes with a speaking time of 45 seconds to discuss [sub-topic]."</div></div>
+    <div class="phrase"><div class="phl">Unmoderated Caucus</div><div class="pht">"The delegation of India moves for an unmoderated caucus for 15 minutes."</div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">During Debate</div>
+    <div class="phrase"><div class="phl">Agreeing</div><div class="pht">"The delegation of India aligns with the position of the delegate of Brazil and wishes to add..."</div></div>
+    <div class="phrase"><div class="phl">Disagreeing diplomatically</div><div class="pht">"The delegation of India respectfully differs from the delegate of Germany. While we appreciate their concern, binding commitments are essential for meaningful progress."</div></div>
+    <div class="phrase"><div class="phl">Building on a point</div><div class="pht">"The delegation of India wishes to build upon the remarks of the distinguished delegate of Indonesia by highlighting..."</div></div>
+    <div class="phrase"><div class="phl">Introducing evidence</div><div class="pht">"The delegation of India draws the committee's attention to the fact that..."</div></div>
+    <div class="phrase"><div class="phl">Raising something new</div><div class="pht">"The delegation of India wishes to highlight a dimension frequently absent from this debate..."</div></div>
+    <div class="phrase"><div class="phl">Responding to a question</div><div class="pht">"The delegation of India thanks the delegate of [country] for the question and wishes to clarify..."</div></div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Ending a Speech</div>
+    <div class="phrase"><div class="phl">If time remains</div><div class="pht">"The delegation of India yields the remainder of its time to the Chair."</div></div>
+    <div class="phrase"><div class="phl">Standard close</div><div class="pht">"Thank you, Honourable Chair."</div></div>
+  </div>
+
+  <div class="card" style="background:var(--infra-faint); border-color:var(--infra-light);">
+    <div class="clabel" style="color:var(--infra); background:var(--infra-light); border-color:var(--infra-light);">Sponsor vs Signatory — Critical Reminder</div>
+    <p style="font-family:'Lora',serif;font-size:15px;line-height:1.9;color:#1A2030;"><span class="hy">Sponsor</span> = primary author. You wrote it. Maximum 2–4 per resolution. Judges heavily value this.<br><span class="hb">Signatory</span> = you agree it should be debated. You did not necessarily write it.<br><span class="hg">Always aim to be a sponsor. It is the clearest proof of leadership in the room.</span></p>
+  </div>
+</div>
+
+<script>
+  function show(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
